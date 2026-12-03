@@ -109,6 +109,13 @@ pnpm e2e
 
 Ponta a ponta no navegador (Playwright, com o Chrome instalado) com o servidor rodando na porta 3100.
 
+**Rolagem leve:** rolar a página não pode fazer a placa de vídeo trabalhar à toa. `tests/unit/rolagem-leve.test.ts` (roda no CI) e `tests/e2e/rolagem-leve.spec.ts` reprovam quando:
+
+- algo que rola com a página ganha `backdrop-filter` (só barra fixa, menu e janela podem ter);
+- uma animação sem fim mexe em algo além de `transform` e `opacity`;
+- aparece um fundo com `background-attachment: fixed`;
+- o efeito do mouse (`:hover`) dispara enquanto a página rola (quem segura é o `postcss-hover-parado.mjs`, sozinho, em toda regra nova).
+
 Para testar o drop de sexta, `src/scripts/dev-drop.ts` muda o horário do drop e o XP de um cliente.
 
 ## Papéis no painel

@@ -3,7 +3,7 @@
 import { ArrowIcon } from '@checkpoint/ui'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 
 import type { Img } from '../../lib/data'
 import { titleLines, type HeroSlideView } from '../../lib/painel/hero'
@@ -133,7 +133,11 @@ export function Hero({ title, subtitle, ctaLabel, slides, strip, total, preview 
               <div className="case-shadow" />
             </div>
 
-            <aside className="hero-card glass-dark" aria-label="Destaque da semana">
+            <aside
+              className="hero-card glass-dark"
+              style={{ '--glow': glow } as CSSProperties}
+              aria-label="Destaque da semana"
+            >
               <div className="px hero-card-top">
                 <span>Destaque da semana</span>
                 {counter}

@@ -9,6 +9,7 @@ import { Analytics } from '../../components/analytics'
 import { Inventory } from '../../components/Inventory'
 import { StoreHydrator } from '../../components/StoreHydrator'
 import { Toast } from '../../components/Toast'
+import { ROLANDO_SCRIPT } from '../../lib/rolando'
 import { fontVars } from '../fonts'
 
 export const metadata: Metadata = {
@@ -23,8 +24,9 @@ export const viewport: Viewport = { themeColor: '#09090A' }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR" className={fontVars}>
+    <html lang="pt-BR" className={fontVars} suppressHydrationWarning>
       <body className="theme-dark">
+        <script dangerouslySetInnerHTML={{ __html: ROLANDO_SCRIPT }} />
         {children}
         <Inventory />
         <Toast />

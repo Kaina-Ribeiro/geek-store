@@ -106,7 +106,6 @@ img { max-width: 100%; }
   position: relative; width: 48px; height: 46px; border-radius: 13px;
   border: 1px solid var(--line); background: var(--glass);
   display: grid; place-items: center; flex-shrink: 0;
-  -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
   transition: transform .3s var(--ease);
 }
 .icon-btn:active { transform: scale(.94); }
@@ -124,16 +123,17 @@ img { max-width: 100%; }
 }
 .tag i { width: 7px; height: 7px; border-radius: 2px; display: block; }
 
-/* ---------- liquid glass ---------- */
+/* ---------- liquid glass ----------
+   Glass that scrolls with the page is only translucent: a blur is redone on every frame and the GPU
+   pays for it. backdrop-filter is for what floats (fixed or sticky bars, veils).
+   Guarded by apps/web/tests/unit/rolagem-leve.test.ts. */
 .glass {
   background: rgba(255, 255, 255, .58);
-  -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7);
   border: 1px solid rgba(255, 255, 255, .9);
   box-shadow: inset 0 1px 0 #fff, 0 14px 32px -20px rgba(20, 20, 22, .35);
 }
 .glass-dark {
   background: var(--glass);
-  -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7);
   border: 1px solid var(--line);
 }
 
@@ -194,7 +194,6 @@ img { max-width: 100%; }
 .card {
   position: relative; display: flex; flex-direction: column; min-width: 0; border-radius: 20px; padding: 8px;
   background: rgba(255, 255, 255, .52);
-  -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8);
   border: 1px solid rgba(255, 255, 255, .75);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -1px 0 rgba(255, 255, 255, .3), 0 18px 40px -22px rgba(20, 20, 22, .35);
   transition: transform .55s var(--ease), box-shadow .55s;
@@ -217,12 +216,14 @@ img { max-width: 100%; }
 .cstock { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 11.5px; font-weight: 600; }
 .cstock i { width: 6px; height: 6px; border-radius: 50%; display: block; }
 .cstock.is-last { color: #C4231C; }
-.cstock.is-last i { background: var(--red); animation: cg-pulse 1.6s ease-in-out infinite; }
+.cstock.is-last i { position: relative; background: var(--red); }
+/* The ring is its own layer growing from the size of the dot: animating box-shadow repainted the card. */
+.cstock.is-last i::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; background: rgba(232, 50, 43, .18); transform: scale(.42); animation: cg-pulse 1.6s ease-in-out infinite; }
 .cstock.is-ok { color: var(--pix); }
 .cstock-narrow { display: none; }
 @media (max-width: 1100px) { .cstock-wide { display: none; } .cstock-narrow { display: inline; } }
 .cstock.is-ok i { background: var(--green); }
-@keyframes cg-pulse { 50% { box-shadow: 0 0 0 4px rgba(232, 50, 43, .18); } }
+@keyframes cg-pulse { 50% { transform: none; } }
 .cbtn {
   display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 42px; margin-top: 12px;
   border-radius: 13px; color: #fff; background: #141416; font-size: 13.5px; font-weight: 600;
@@ -235,8 +236,7 @@ img { max-width: 100%; }
 .heart {
   position: absolute; top: 16px; right: 16px; z-index: 2; width: 34px; height: 34px; border-radius: 50%;
   display: grid; place-items: center; color: #141416;
-  background: rgba(255, 255, 255, .72);
-  -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);
+  background: rgba(255, 255, 255, .84);
   border: 1px solid rgba(255, 255, 255, .9);
   box-shadow: inset 0 1px 0 #fff, 0 6px 14px -8px rgba(20, 20, 22, .5);
   opacity: 0; transform: translateY(-4px) scale(.9);
