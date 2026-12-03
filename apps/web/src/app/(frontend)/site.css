@@ -73,7 +73,11 @@
 @keyframes spin { to { transform: rotate(360deg); } }
 .case-shadow { position: absolute; bottom: 40px; left: 50%; width: 340px; height: 40px; margin-left: -170px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .7), transparent); }
 
-.hero-card { margin-bottom: 40px; border-radius: 24px; padding: 22px; display: grid; gap: 16px; }
+/* Solid, or the floating pixels would cross the text; the corner keeps the tint of the glow behind it. */
+.hero-card {
+  margin-bottom: 40px; border-radius: 24px; padding: 22px; display: grid; gap: 16px;
+  background: radial-gradient(70% 90% at 0 0, color-mix(in srgb, var(--glow) 9%, transparent), transparent), #111113;
+}
 .hero-card-top { display: flex; justify-content: space-between; color: var(--mute); }
 .hero-card-top b { color: var(--fg); font-weight: 500; }
 .hero-card-name { font-size: 32px; font-stretch: 92%; min-height: 56px; display: flex; align-items: flex-end; text-decoration: none; }
@@ -212,8 +216,10 @@
   background: radial-gradient(circle, #0e0e10 0 11.5%, #cfd3da 11.6% 13%, rgba(255, 255, 255, .4) 13.1% 16%, transparent 16.1%), conic-gradient(#c9ced6, #e9d6f5, #bfe3ff, #d4ffe6, #fff4c2, #ffd3d3, #e2d6ff, #c9ced6, #bfe3ff, #ffe3c2, #c9ced6);
   box-shadow: 0 50px 120px -30px rgba(45, 107, 240, .4), 0 30px 80px rgba(0, 0, 0, .5); animation: spin 7s linear infinite;
 }
-.beam { position: absolute; left: 3%; right: 3%; height: 2px; background: var(--red); box-shadow: 0 0 18px 4px rgba(232, 50, 43, .7); animation: beam 2.4s ease-in-out infinite alternate; }
-@keyframes beam { from { top: 14%; } to { top: 86%; } }
+/* The box is as tall as the beam's path, so moving it by its own height takes the line from 14% to 86%. */
+.beam { position: absolute; left: 3%; right: 3%; top: 14%; height: 72%; pointer-events: none; animation: beam 2.4s ease-in-out infinite alternate; }
+.beam::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--red); box-shadow: 0 0 18px 4px rgba(232, 50, 43, .7); }
+@keyframes beam { to { transform: translateY(100%); } }
 .corner { position: absolute; width: 28px; height: 28px; opacity: .6; border: 0 solid var(--fg); }
 .corner.tl { left: 0; top: 0; border-left-width: 2px; border-top-width: 2px; }
 .corner.tr { right: 0; top: 0; border-right-width: 2px; border-top-width: 2px; }
@@ -439,8 +445,8 @@
 @keyframes stageIn { from { transform: scale(.96) translateY(10px); } }
 .stage-view img { width: 100%; height: auto; display: block; border-radius: 8px; box-shadow: 0 40px 60px -20px rgba(0, 0, 0, .7); -webkit-box-reflect: below 6px linear-gradient(transparent 70%, rgba(255, 255, 255, .18)); }
 .stage-disc { width: 100%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #0e0e10 0 11.5%, #cfd3da 11.6% 13%, rgba(255, 255, 255, .4) 13.1% 16%, transparent 16.1%), conic-gradient(#c9ced6, #e9d6f5, #bfe3ff, #d4ffe6, #fff4c2, #ffd3d3, #e2d6ff, #c9ced6); animation: spin 9s linear infinite; box-shadow: 0 30px 60px rgba(0, 0, 0, .5); }
-.stage-chip { position: absolute; left: 16px; top: 16px; z-index: 2; height: 30px; padding: 0 12px; border-radius: 99px; display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 600; color: #fff; background: rgba(255, 255, 255, .16); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, .25); }
-.stage-caption { position: absolute; left: 50%; bottom: 18px; z-index: 2; transform: translateX(-50%); max-width: calc(100% - 32px); display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px; color: #fff; font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: rgba(20, 20, 22, .5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, .2); }
+.stage-chip { position: absolute; left: 16px; top: 16px; z-index: 2; height: 30px; padding: 0 12px; border-radius: 99px; display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 600; color: #fff; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .25); }
+.stage-caption { position: absolute; left: 50%; bottom: 18px; z-index: 2; transform: translateX(-50%); max-width: calc(100% - 32px); display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px; color: #fff; font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: rgba(20, 20, 22, .72); border: 1px solid rgba(255, 255, 255, .2); }
 .stage-caption i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
 .pdp-info { display: grid; gap: 22px; }
 .pdp-tags { display: flex; flex-wrap: wrap; gap: 6px; }

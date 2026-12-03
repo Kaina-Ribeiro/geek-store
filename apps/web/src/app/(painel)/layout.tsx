@@ -7,6 +7,7 @@ import './painel.css'
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 
+import { ROLANDO_SCRIPT } from '../../lib/rolando'
 import { fontVars } from '../fonts'
 
 export const metadata: Metadata = {
@@ -19,8 +20,11 @@ export const viewport: Viewport = { themeColor: '#09090A' }
 // Root layout of the owner panel (its own <html>, apart from the storefront's).
 export default function PainelRootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR" className={fontVars}>
-      <body className="pn-body">{children}</body>
+    <html lang="pt-BR" className={fontVars} suppressHydrationWarning>
+      <body className="pn-body">
+        <script dangerouslySetInnerHTML={{ __html: ROLANDO_SCRIPT }} />
+        {children}
+      </body>
     </html>
   )
 }

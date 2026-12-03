@@ -254,13 +254,15 @@
 .cookie .btn { height: 44px; padding: 0 16px; font-size: 14px; }
 
 /* ---------- skeletons ---------- */
-.sk { background: linear-gradient(100deg, rgba(0, 0, 0, .06) 30%, rgba(0, 0, 0, .12) 50%, rgba(0, 0, 0, .06) 70%) 0 0 / 300% 100%; animation: sk 1.4s linear infinite; border-radius: 12px; }
-.theme-dark .sk { background-image: linear-gradient(100deg, rgba(255, 255, 255, .05) 30%, rgba(255, 255, 255, .11) 50%, rgba(255, 255, 255, .05) 70%); }
+.sk { --sk: rgba(0, 0, 0, .06); position: relative; overflow: hidden; background: var(--sk); border-radius: 12px; }
+/* The shine slides as its own layer: animating background-position repainted the whole block. */
+.sk::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent, var(--sk), transparent); transform: translateX(-150%); animation: sk .7s linear infinite; }
+.theme-dark .sk { --sk: rgba(255, 255, 255, .05); }
 .sk-line { height: 14px; margin-bottom: 18px; }
 .sk-title { height: 90px; width: min(420px, 80%); }
 .sk-grid { padding-top: 32px; padding-bottom: 60px; }
 .sk-card { aspect-ratio: 3 / 5; border-radius: 22px; }
-@keyframes sk { to { background-position: -300% 0; } }
+@keyframes sk { to { transform: translateX(150%); } }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1100px) {
@@ -294,7 +296,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sk { animation: none; }
+  .sk::after { animation: none; }
 }
 .xp-link { color: var(--yellow); font-weight: 600; white-space: nowrap; }
 .drop-live { display: flex; align-items: center; gap: 10px; margin: 26px 0 0; font-size: 13px; }
